@@ -1,0 +1,28 @@
+name: Hudba
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hudba
+jobs:
+  posli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bot.py
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          HNED: ${{ github.event_name == 'workflow_dispatch' }}
+      - name: Uložit, co už zaznělo
+        run: |
+          [ -f stav.json ] || exit 0
+          git add stav.json
+          git diff --cached --quiet && exit 0
+          git config user.name "hudba-bot"
+          git config user.email "hudba-bot@users.noreply.github.com"
+          git commit -m "Odeslaná skladba"
+          git pull --rebase
+          git push
