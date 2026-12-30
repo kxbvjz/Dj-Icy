@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 # ---- NASTAVENÍ ----
 SANCE = 0.15          # šance na odeslání při každém spuštění (0.15 = 15 %)
 MIN_ROZESTUP_H = 3    # nejmenší pauza mezi skladbami v hodinách
-OD_HODINY = 11        # posílat od 11:00
+OD_HODINY = 01        # posílat od 11:00
 DO_HODINY = 23        # do 23:00 (českého času)
 TEXTY = ["🎧", "🧊 teď hraje", "🔊 pusť si to nahlas", "🖤"]
 # -------------------
